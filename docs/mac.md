@@ -160,6 +160,16 @@ only Home Manager:
 just home-switch neo
 ```
 
+### Hadolint dependency bounds
+
+Neovim includes `hadolint`. On Darwin, `home/modules/neovim.nix` relaxes
+dependency bounds for `spdx` 1.1.0.1 and `language-docker` 16.0.0, which reject
+the compiler's bundled Cabal-syntax and time versions. Package tests remain
+enabled; other versions and Linux packages are unchanged.
+If `quick-update` fails during its build phase, no switch is performed.
+After fixing the build, use `just darwin-switch neo` to apply the current
+lockfile without updating inputs again.
+
 ### Homebrew wrapper pin
 
 `nix-homebrew` is pinned to `09a921d0181146cf6163ec2cc1db7b6fd539a885`.

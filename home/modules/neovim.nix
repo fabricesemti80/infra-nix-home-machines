@@ -3,6 +3,22 @@
 # Platform: All
 {pkgs, ...}: let
   neovim_config = ../../files/configs/nvim;
+  # These releases reject GHC 9.12's bundled Cabal-syntax/time versions.
+  # Relax bounds only for the affected Darwin dependencies; keep tests enabled.
+  dockerfileLinter =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then
+      pkgs.hadolint.override {
+        spdx =
+          if pkgs.haskellPackages.spdx.version == "1.1.0.1"
+          then pkgs.haskell.lib.doJailbreak pkgs.haskellPackages.spdx
+          else pkgs.haskellPackages.spdx;
+        language-docker =
+          if pkgs.haskellPackages.language-docker.version == "16.0.0"
+          then pkgs.haskell.lib.doJailbreak pkgs.haskellPackages.language-docker
+          else pkgs.haskellPackages.language-docker;
+      }
+    else pkgs.hadolint;
 in {
   # https://neovim.io/
   programs.neovim = {
@@ -22,7 +38,7 @@ in {
 
       # Linters
       golangci-lint # Go — https://golangci-lint.run/
-      hadolint # Dockerfile — https://github.com/hadolint/hadolint
+      dockerfileLinter # Dockerfile — https://github.com/hadolint/hadolint
       markdownlint-cli # Markdown — https://github.com/igorshubovych/markdownlint-cli
       shellcheck # Shell — https://www.shellcheck.net/
 
