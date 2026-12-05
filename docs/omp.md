@@ -93,13 +93,16 @@ selection for historical agents, project config, extensions, environment, and
 explicit launch overrides can affect routing; provider filters are not a
 network sandbox.
 
-Home Manager manages the default `~/.omp/agent/config.yml` and
-`~/.omp/agent/model-configs/{codex,opencode,claude,mixed}.yml` as read-only symlinks.
-The launchers use the corresponding Nix-store config and explicitly select its
-main model. Each setup enables only its own providers and disables the rest.
-The old `sol-default-economical` preset, which mixed providers without a launcher, is removed.
-Edit the Nix module and reapply Home Manager to change allocations; do not use
-`omp config set` or `/modelpreset switch` to modify these managed files.
+Home Manager installs the default `~/.omp/agent/config.yml` as a writable,
+mode-0600 copy of the Codex defaults. OMP 19.4 writes startup migrations and
+settings here, so this file must not point into the read-only Nix store.
+Each Home Manager activation restores the declarative defaults; runtime edits
+to this file do not survive the next activation.
+`~/.omp/agent/model-configs/{codex,opencode,claude,mixed}.yml` remain read-only
+symlinks. The launchers load these as overlays and explicitly select the main
+model. Authentication and sessions stay shared and are not replaced.
+Each setup enables only its own providers and disables the rest.
+Edit the Nix module and reapply Home Manager to change model allocations.
 
 The existing symbols, composer, themes, advisor cadence, and denied AutoQA
 consent are retained. Sessions, provider credentials, extensions, and

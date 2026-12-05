@@ -133,12 +133,17 @@
 in {
   home.packages = [pkgs.omp] ++ launchers;
 
-  # Only preferences are managed. Credentials and conversation data stay writable.
+  # OMP saves startup migrations and settings next to the global config.
+  # Install a writable copy after removing Home Manager's former store symlink.
+  # Reapplying Home Manager restores the declarative defaults.
+  home.activation.ompSettings = lib.hm.dag.entryAfter ["linkGeneration"] ''
+    $DRY_RUN_CMD ${pkgs.coreutils}/bin/install -d -m 700 "$HOME/.omp/agent"
+    $DRY_RUN_CMD ${pkgs.coreutils}/bin/install -m 600 \
+      ${configFiles.codex} "$HOME/.omp/agent/config.yml"
+  '';
+
+  # Explicit overlays stay immutable; auth and session data are not managed.
   home.file = {
-    ".omp/agent/config.yml" = {
-      force = true;
-      source = configFiles.codex;
-    };
     ".omp/agent/model-configs/codex.yml".source = configFiles.codex;
     ".omp/agent/model-configs/opencode.yml".source = configFiles.opencode;
     ".omp/agent/model-configs/claude.yml".source = configFiles.claude;
