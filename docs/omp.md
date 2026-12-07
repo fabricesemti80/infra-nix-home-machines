@@ -40,13 +40,13 @@ the Codex and Anthropic logins.
 
 | Role | codex (`openai-codex`) | opencode (`opencode-go`) | claude (`anthropic`) | mixed (`openai-codex` + `anthropic`) |
 | --- | --- | --- | --- | --- |
-| default | gpt-6.1-sol (low) | gpt-6-luna (medium) | sonnet-5-5 (low) | gpt-6.1-terra (medium) |
+| default | gpt-6.2-sol (low) | gpt-6-luna (medium) | sonnet-5-5 (low) | gpt-6.1-terra (medium) |
 | smol, tiny, memory, widget, alternate | gpt-6-luna (low) | gpt-6-luna (low) | haiku-5-5 (low) | haiku-5-5 (low) |
 | commit | gpt-6-luna (low) | gpt-6-luna (low) | haiku-5-5 (low) | haiku-5-5 (low) |
 | vision | gpt-6-luna (low) | gpt-6-luna (low) | haiku-5-5 (low) | gpt-6-luna (low) |
-| slow | gpt-6.1-sol (high) | gpt-6-luna (high) | opus-5-5 (high) | gpt-6.1-terra (high) |
-| advisor | gpt-6.1-sol (high) | gpt-6-luna (low) | sonnet-5-5 (low) | haiku-5-5 (low) |
-| plan | gpt-6-astra (high) | glm-5.3 (high) | opus-5-5 (high) | sonnet-5-5 (high) |
+| slow | gpt-6.2-sol (high) | gpt-6-luna (high) | opus-5-5 (high) | gpt-6.1-terra (high) |
+| advisor | gpt-6.2-sol (high) | gpt-6-luna (low) | sonnet-5-5 (low) | haiku-5-5 (low) |
+| plan | gpt-6.2-astra (high) | glm-5.3 (high) | opus-5-5 (high) | sonnet-5-5 (high) |
 | task | gpt-6-luna (medium) | gpt-6-luna (medium) | sonnet-5-5 (medium) | sonnet-5-5 (medium) |
 
 The **mixed** setup distributes recurring work across providers: Terra drives
