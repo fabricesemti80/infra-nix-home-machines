@@ -12,7 +12,7 @@
       providers = ["openai-codex"];
       disabledProviders = ["opencode-go" "opencode"];
       modelRoles = {
-        default = "openai-codex/gpt-6.1-sol:low";
+        default = "openai-codex/gpt-6.2-sol:low";
         smol = "openai-codex/gpt-6-luna:low";
         tiny = "@smol";
         memory = "@smol";
@@ -20,8 +20,8 @@
         commit = "@smol";
         vision = "@smol";
         widget = "@smol";
-        slow = "openai-codex/gpt-6.1-sol:high";
-        plan = "openai-codex/gpt-6-astra:high";
+        slow = "openai-codex/gpt-6.2-sol:high";
+        plan = "openai-codex/gpt-6.2-astra:high";
         advisor = "@slow";
         alternate = "@smol";
       };
